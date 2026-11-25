@@ -1,7 +1,6 @@
 #include "frame_buffer.hpp"
 #include "font.hpp"
 
-#include <zephyr/kernel.h>
 #include <stdlib.h>
 #include <utility>
 
@@ -31,12 +30,8 @@ uint16_t FrameBuffer::get_text_width(const char* text, uint8_t scale)
     for (size_t i = 0; i < strlen(text); i++)
     {
         char letter = text[i];
-        // if (letter == 0) {total += 4;}
-        // else
-        // {
-            total += get_letter_width(letter) * scale;
-            total += padding;
-        // }
+        total += get_letter_width(letter) * scale;
+        total += padding;
     }
 
     return total;
@@ -125,11 +120,8 @@ bool FrameBuffer::draw_line(uint8_t x1, uint8_t y1, uint8_t x2, uint8_t y2, uint
         return false;
     }
 
-    int16_t delta_x = x2 - x1;
-    int16_t delta_y = y2 - y1;
-    if (delta_x < 0) {delta_x *= -1;}
-    if (delta_y > 0) {delta_y *= -1;}
-
+    int16_t delta_x = abs(x2 - x1);
+    int16_t delta_y = -abs(y2 - y1);
     int16_t step_x = x1 < x2 ? 1 : -1;
     int16_t step_y = y1 < y2 ? 1 : -1;
     int16_t error = delta_y + delta_x;
@@ -137,8 +129,7 @@ bool FrameBuffer::draw_line(uint8_t x1, uint8_t y1, uint8_t x2, uint8_t y2, uint
     while (true)
     {
         draw_rect(x1 - scale, y1 - scale, x1 + scale, y1 + scale);
-        int16_t error2 = 2*error;
-        
+        int16_t error2 = 2 * error;
         
         if (error2 >= delta_y)
         {

@@ -1,5 +1,12 @@
+#ifdef CONFIG_BOARD_EPD_WATCH_V2_4
 #include "display.hpp"
 #include "io.hpp"
+#endif
+
+#ifdef CONFIG_BOARD_NATIVE_SIM
+#include "sim_display.hpp"
+#include "sim_io.hpp"
+#endif
 
 #include <zephyr/kernel.h>
 
