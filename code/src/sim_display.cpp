@@ -44,7 +44,7 @@ bool Display::update()
             output_str[index + 2] = symbol;
             index += 3;
         }
-        printk("%s\n", output_str);\
+        printk("%s\n", output_str);
     }
 
     buff.rotate_buffers();

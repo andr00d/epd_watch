@@ -55,6 +55,20 @@ bool Display::bootup_check()
         return false; 
     }
 
+    prep_clean_update();
+    if (!wake())
+    {
+        LOG_ERR("Unable to perform first display wakeup!");
+        return false; 
+    }
+
+    if (!update())
+    {
+        LOG_ERR("Unable to perform first display update!");
+        return false; 
+    }
+    sleep();
+
     return true;
 }
 
@@ -142,14 +156,14 @@ bool Display::update()
     {
         if (sleeping) {wake();}
 
-        if (!send_cmd(DATA_TRANSMISSION_2) ||
+        if (!send_cmd(DATA_TRANSMISSION_1) ||
             !send_data_buffer(buffer_old, BUFFSIZE))
         {
             LOG_ERR("Update error: unable to send old frame");
             return false;
         }
 
-        if (!send_cmd(DATA_TRANSMISSION_1) ||
+        if (!send_cmd(DATA_TRANSMISSION_2) ||
             !send_data_buffer(buffer_curr, BUFFSIZE))
         {
             LOG_ERR("Update error: unable to send new frame");

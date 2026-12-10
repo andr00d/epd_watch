@@ -1,14 +1,19 @@
+#ifndef _EVENTS_HPP_
+#define _EVENTS_HPP_
+
 enum Event 
 {
-    None,
-    Minute,
-    Alarm,
+    EvNone,
+    EvMinute,
+    EvAlarm,
     
-    BtnUp,
-    BtnMid,
-    BtnDown,
+    EvBtnUp,
+    EvBtnMid,
+    EvBtnDown,
 
-    BattChrgStart,
-    BattChrgFull,
-    BattChrgEnd
+    EvBattChrgStart,
+    EvBattChrgFull,
+    EvBattChrgEnd
 }; 
+
+#endif

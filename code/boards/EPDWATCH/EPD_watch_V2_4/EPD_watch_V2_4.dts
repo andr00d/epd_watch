@@ -3,6 +3,7 @@
 #include <nordic/nrf52832_qfaa.dtsi>
 #include "EPD_watch_V2_4-pinctrl.dtsi"
 #include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <zephyr/dt-bindings/i2c/i2c.h>
 
 / {
 	model = "E-ink watch V2.4";
@@ -55,19 +56,19 @@
 	{
         compatible = "gpio-keys";
 
-        btn_up: btn_up
+        pin_up: pin_up
 		{
             gpios = <&gpio0 5 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
             label = "Top side Button";
         };
 
-        btn_mid: btn_mid
+        pin_mid: pin_mid
 		{
             gpios = <&gpio0 6 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
             label = "Middle side Button";
         };
 
-        btn_dwn: btn_dwn
+        pin_dwn: pin_dwn
 		{
             gpios = <&gpio0 7 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
             label = "Bottom side Button";
@@ -75,11 +76,11 @@
 
 
 
-        rtc_int: rtc_int
-		{
-            gpios = <&gpio0 8 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
-            label = "RTC clock interrupt";
-        };
+        // pin_rtc: pin_rtc
+	// 	{
+        //     gpios = <&gpio0 8 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+        //     label = "RTC clock interrupt";
+        // };
 
         chrg_complete: chrg_complete
 		{
@@ -126,6 +127,29 @@
         reg = <0>;
     	spi-max-frequency = <4000000>;
     };
+};
+
+&i2c0
+{
+	status = "okay";
+	pinctrl-0 = <&i2c0_default>;
+	pinctrl-1 = <&i2c0_sleep>;
+	pinctrl-names = "default", "sleep";
+	clock-frequency = <I2C_BITRATE_STANDARD>;
+
+	ds3231: ds3231@68
+	{
+		compatible = "maxim,ds3231-mfd";
+		reg = <0x68>;
+		status = "okay";
+
+		ds3231_rtc: ds3231_rtc
+		{
+			compatible = "maxim,ds3231-rtc";
+			status = "okay";
+			isw-gpios = <&gpio0 8 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+		};
+	};
 };
 
 &timer4
