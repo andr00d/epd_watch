@@ -12,6 +12,8 @@ Several extra components are needed, for the display, the GDEW0154M09 is used. T
 
 The charger board is a simple PCB to easily connect 4 pogo pins to a pi pico which is flashed with [debugprobe](github.com/raspberrypi/debugprobe). Pogo pins of about 6mm should work best. 
 
+You can compare the four pads on the [watch](https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2Fandr00d%2Fepd_watch%2Fblob%2Fmain%2Fhardware%2Fwatch%2Fepd_watch.kicad_pcb&view=pcb) with the pogo pins on the [charger](https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2Fandr00d%2Fepd_watch%2Fblob%2Fmain%2Fhardware%2Fcharger%2Fwatch_charger.kicad_pcb&view=pcb) in your browser. Look for J1 on both boards. The ground contact is pin 4 on the watch and pin 1 on the charger.
+
 In the 3D_models folder are all the stl files needed to print the cases for both the charger and the watch. To attach the buttons, stick a small bit of tape to the inside of the case and attach the buttons to that, use a bit of glue for a stronger connection. The case for the watch should be able to be made watertight if filled with silicon, but this has not been tested yet. 
 
 ## running on the watch
